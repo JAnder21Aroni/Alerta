@@ -37,6 +37,18 @@ Para probar sin EAS, deja `EXPO_PUBLIC_EAS_PROJECT_ID` vacío: en desarrollo la 
 
 Activa EFECTIVO y OFICIAL en dos dispositivos. La cuenta OFICIAL emite desde Despacho; el personal confirma asistencia desde la pantalla crítica. Comprueba también el modo avión: la alerta queda en cola y se transmite al restaurar conexión. En el panel, la pestaña Bitácora recibe las alertas y confirmaciones en vivo.
 
+## APK de prueba
+
+El perfil `preview` de `apps/mobile/eas.json` genera un APK Android instalable y apunta a `http://192.168.0.101:4000`. Para compilarlo, inicia sesión en Expo, vincula el proyecto una sola vez y lanza el build desde `apps/mobile`:
+
+```powershell
+npx eas-cli login
+npx eas-cli project:init
+npx eas-cli build --platform android --profile preview
+```
+
+Descarga el APK desde el enlace que entrega EAS e instálalo en los dispositivos. Para que funcione, la PC debe mantener la API en ejecución y los móviles deben poder alcanzar su IP en la red local. Si la IP cambia, actualízala en `eas.json` y vuelve a generar el APK. Este APK de prueba usa el token push simulado de desarrollo y no recibe push en segundo plano.
+
 ## Comprobaciones
 
 ```powershell

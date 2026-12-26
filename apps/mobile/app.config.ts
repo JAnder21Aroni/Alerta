@@ -25,7 +25,10 @@ const config: ExpoConfig = {
   },
   extra: {
     apiUrl: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000',
-    eas: process.env.EXPO_PUBLIC_EAS_PROJECT_ID ? { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID } : undefined,
+    useLocalPushToken: process.env.EXPO_PUBLIC_USE_LOCAL_PUSH_TOKEN === 'true',
+    eas: {
+      projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID ?? '937ee7b4-caea-4c45-a98d-f1f6ca1e5796',
+    },
   },
 };
 

@@ -14,7 +14,6 @@ Notifications.setNotificationHandler({
     shouldSetBadge: false,
   }),
 });
-
 export async function registerForEmergencyNotifications(): Promise<string> {
   const current = await Notifications.getPermissionsAsync();
   const permission = current.granted ? current : await Notifications.requestPermissionsAsync();
@@ -28,7 +27,8 @@ export async function registerForEmergencyNotifications(): Promise<string> {
     console.warn('No se pudo configurar el canal Android; se continuará con el canal predeterminado.', error);
   }
   const projectId = Constants.easConfig?.projectId ?? Constants.expoConfig?.extra?.eas?.projectId;
-  if (!projectId && __DEV__) {
+  const useLocalToken = __DEV__ || Constants.expoConfig?.extra?.useLocalPushToken === true;
+  if (useLocalToken) {
     const key = 'alerta153.localPushToken';
     const existing = await AsyncStorage.getItem(key);
     if (existing) return existing;
