@@ -1,0 +1,16 @@
+{
+  "name": "alerta153",
+  "private": true,
+  "workspaces": ["apps/admin", "apps/api", "apps/mobile", "packages/shared"],
+  "scripts": {
+    "dev:api": "npm --workspace @alerta153/api run dev",
+    "dev:admin": "npm --workspace @alerta153/admin run dev",
+    "dev:mobile": "npm --workspace @alerta153/mobile run start",
+    "build:api": "npm --workspace @alerta153/api run build",
+    "build:admin": "npm --workspace @alerta153/admin run build",
+    "typecheck:shared": "tsc --noEmit -p packages/shared/tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

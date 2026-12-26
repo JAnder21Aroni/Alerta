@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.expo/
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+mobile-export-check/
